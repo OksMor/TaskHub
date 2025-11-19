@@ -1,0 +1,21 @@
+import { token, TokenService } from '@/lib/token-service';
+import { makeAutoObservable } from 'mobx';
+// Сервис сюда пихать не есть гуд
+class AuthStore {
+  isLoggedIn = !!TokenService.get(token.accessToken);
+
+  constructor() {
+    makeAutoObservable(this);
+  }
+
+  login() {
+    TokenService.set(token.accessToken, 'mockAccessToken');
+    this.isLoggedIn = true;
+  }
+
+  logout() {
+    TokenService.remove(token.accessToken);
+    this.isLoggedIn = false;
+  }
+}
+export const authStore = new AuthStore();
